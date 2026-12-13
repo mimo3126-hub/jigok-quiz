@@ -11,11 +11,8 @@ const render = batcher(draw);
 
 // ── 시작 ────────────────────────────────────────────────────
 (async () => {
-  try { await hostSignIn(); } catch (e) {
-    S.err = /operation-not-allowed|admin-restricted/.test(e.code || '')
-      ? 'Firebase 콘솔 > Authentication > 로그인 방법에서 "익명"을 켜 주세요.'
-      : `진행자 로그인 실패: ${e.code || e.message}`;
-  }
+  // 익명 로그인이 꺼져 있어도 규칙이 공개(.write: true)면 그대로 진행한다
+  try { await hostSignIn(); } catch (e) { console.warn('익명 로그인 생략:', e.code || e.message); }
   S.ready = true;
   watch('state', v => { S.state = { ...INITIAL, ...(v || {}) }; render(); });
   watch('votes', v => { S.votes = v || {}; render(); });

@@ -13,16 +13,16 @@ export const EVENT = {
 };
 
 // ─────────────────────────────────────────────────────────────
-// Firebase — 유점마을 퀴즈(bme-quiz)와 같은 프로젝트를 재사용하고,
+// Firebase — Dot Voting 프로젝트(dot-voting-ade78)를 재사용하고,
 // 데이터는 ROOT('jigok') 아래에만 쓴다. (콘솔 규칙에 jigok 블록 추가 필요: database.rules.json 참고)
 // 값을 비우면(apiKey: '') 같은 컴퓨터 브라우저 탭끼리만 연결되는 로컬 시험 모드로 돈다.
 // ─────────────────────────────────────────────────────────────
 export const FIREBASE = {
-  apiKey: 'AIzaSyD4lQNSOy-J5oCy0eitieueePLhoPjkM7c',
-  authDomain: 'bme-daa9b.firebaseapp.com',
-  databaseURL: 'https://bme-daa9b-default-rtdb.asia-southeast1.firebasedatabase.app',
-  projectId: 'bme-daa9b',
-  appId: '1:376730634561:web:abd6157cd3a216eb7779c0'
+  apiKey: 'AIzaSyBC_vlLOWQ82PX-mKp7WXU-mCO4Je2RGXk',
+  authDomain: 'dot-voting-ade78.firebaseapp.com',
+  databaseURL: 'https://dot-voting-ade78-default-rtdb.firebaseio.com',
+  projectId: 'dot-voting-ade78',
+  appId: '1:397961015415:web:5cdd5111c9194d83cb1672'
 };
 
 export const ROOT = 'jigok';
