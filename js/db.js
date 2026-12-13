@@ -7,6 +7,7 @@ import { FIREBASE, ROOT } from './config.js';
 const params = new URLSearchParams(location.search);
 export const DEMO = params.has('demo') || !!window.JIGOK_DEMO;
 const configured = !DEMO && !!FIREBASE.apiKey && !String(FIREBASE.apiKey).includes('YOUR_');
+export const PROJECT = FIREBASE.projectId;
 export const MODE = DEMO ? 'demo' : configured ? 'firebase' : 'local';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
@@ -65,7 +66,10 @@ const local = MODE === 'firebase' ? null : (() => {
 export function watch(path, cb) {
   if (local) return local.watch(path, cb);
   const { dbm, db } = fb;
-  return dbm.onValue(dbm.ref(db, full(path)), s => cb(s.val()), e => console.warn(path, e));
+  return dbm.onValue(dbm.ref(db, full(path)), s => cb(s.val()), e => {
+    console.warn(path, e);
+    window.dispatchEvent(new CustomEvent('dberror', { detail: { path, code: e.code || e.message } }));
+  });
 }
 export async function set(path, v) {
   if (local) return local.set(path, v);

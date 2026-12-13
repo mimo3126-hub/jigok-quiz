@@ -1,7 +1,7 @@
 // vote.js — 참가자(휴대폰) 화면. 한 사람 = 한 표, 이름·로그인 없음
 import { EVENT } from './config.js';
 import { PARTS, QUESTIONS } from './data.js';
-import { watch, set, onConnection, MODE } from './db.js';
+import { watch, set, onConnection, MODE, PROJECT } from './db.js';
 import { h, batcher, tally, topIdx, names, MARKS, INITIAL } from './common.js';
 
 const app = document.getElementById('app');
@@ -14,6 +14,8 @@ const vid = (() => {
 
 const S = { state: null, votes: {}, manual: {}, pick: {}, editing: {}, sending: false, lastReset: null };
 const render = batcher(draw);
+let dbErr = '';
+window.addEventListener('dberror', e => { dbErr = `${e.detail.code} (${PROJECT}/${e.detail.path})`; render(); });
 
 watch('state', v => {
   S.state = { ...INITIAL, ...(v || {}) };
@@ -108,7 +110,7 @@ function qScreen() {
 
 function draw() {
   const s = S.state;
-  if (!s) { app.replaceChildren(top(), waiting('연결 중…')); return; }
+  if (!s) { app.replaceChildren(top(), dbErr ? waiting('연결 오류', `데이터베이스가 읽기를 막고 있어요.\n진행자에게 이 화면을 보여 주세요.\n\n${dbErr}`) : waiting('연결 중…', `연결 대상: ${PROJECT}`)); return; }
   let body;
   if (s.phase === 'q' && QUESTIONS[s.index]) body = qScreen();
   else if (s.phase === 'end') body = waiting('함께해 주셔서 감사합니다', '앞 화면에서 결과를 함께 봐요.');

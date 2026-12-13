@@ -1,13 +1,14 @@
 // host.js — 진행자(프로젝터) 화면
 import { EVENT } from './config.js';
 import { PARTS, QUESTIONS } from './data.js';
-import { watch, set, update, remove, onConnection, hostSignIn, MODE, DEMO } from './db.js';
+import { watch, set, update, remove, onConnection, hostSignIn, MODE, DEMO, PROJECT } from './db.js';
 import { h, batcher, tally, ranks, topIdx, fmtSurvey, bars, names, MARKS, STEPS, INITIAL } from './common.js';
 
 const app = document.getElementById('app');
 const ctl = document.getElementById('ctl');
 const S = { state: null, votes: {}, manual: {}, joined: {}, connected: MODE !== 'firebase', ready: false, err: '', showManual: false };
 const render = batcher(draw);
+window.addEventListener('dberror', e => { S.err = `데이터베이스 연결 오류: ${e.detail.code}\n프로젝트 ${PROJECT} · 경로 jigok/${e.detail.path}\nFirebase 콘솔 > Realtime Database > 규칙에 jigok 블록이 있는지 확인하세요.`; render(); });
 
 // ── 시작 ────────────────────────────────────────────────────
 (async () => {
