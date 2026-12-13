@@ -1,0 +1,21 @@
+{
+  "rules": {
+    "jigok": {
+      "state":  { ".read": true, ".write": "auth != null" },
+      "manual": { ".read": true, ".write": "auth != null" },
+      "joined": {
+        ".read": true,
+        ".write": "auth != null",
+        "$vid": { ".write": true, ".validate": "newData.isNumber() || !newData.exists()" }
+      },
+      "votes": {
+        ".read": true,
+        ".write": "auth != null",
+        "$qid": { "$vid": {
+          ".write": true,
+          ".validate": "newData.hasChildren(['c','at']) || !newData.exists()"
+        } }
+      }
+    }
+  }
+}
