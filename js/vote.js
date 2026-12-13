@@ -115,7 +115,7 @@ function draw() {
   if (s.phase === 'q' && QUESTIONS[s.index]) body = qScreen();
   else if (s.phase === 'end') body = waiting('함께해 주셔서 감사합니다', '앞 화면에서 결과를 함께 봐요.');
   else body = waiting('곧 시작합니다', `${EVENT.subtitle}\n화면을 켜 두고 기다려 주세요.`);
-  app.replaceChildren(top(), h('main', { class: 'pbody' }, body),
-    MODE === 'local' ? h('div', { class: 'modetag' }, '로컬 시험 모드') : null);
+  app.replaceChildren(...[top(), h('main', { class: 'pbody' }, body),
+    MODE === 'local' ? h('div', { class: 'modetag' }, '로컬 시험 모드') : null].filter(Boolean));
 }
 draw();
